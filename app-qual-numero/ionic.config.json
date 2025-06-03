@@ -1,0 +1,7 @@
+{
+  "name": "app-qual-numero",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
