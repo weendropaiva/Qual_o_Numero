@@ -5,7 +5,23 @@ import { Injectable } from '@angular/core';
 })
 export class JogoService {
   private nomeJogador = ''
-  private temaSelecionado = ''
+  private temaSelecionado = '' 
+
+  setNomeJogador(nome: string) {
+    this.nomeJogador = nome;
+  }
+
+  getNomeJogador(){
+    return this.nomeJogador;
+  }
+
+  setTema(tema: string) {
+    this.temaSelecionado = tema;
+  }
+
+  getTema() {
+    return this.temaSelecionado;
+  }
 
   constructor() { }
 }
