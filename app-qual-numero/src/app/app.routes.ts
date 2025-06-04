@@ -9,5 +9,13 @@ export const routes: Routes = [
     path: '',
     redirectTo: 'home',
     pathMatch: 'full',
+  },  {
+    path: 'tema',
+    loadComponent: () => import('./jogo/tema/tema.page').then( m => m.TemaPage)
   },
+  {
+    path: 'nome-usuario',
+    loadComponent: () => import('./jogo/nome-usuario/nome-usuario.page').then( m => m.NomeUsuarioPage)
+  },
+
 ];
