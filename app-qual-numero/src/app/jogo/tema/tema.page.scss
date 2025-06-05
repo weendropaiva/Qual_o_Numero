@@ -1,0 +1,19 @@
+.tema-card {
+    transition: transform 0.3s;
+    cursor: pointer;
+    border-radius: 16px;
+}
+
+.tema-card:hover {
+    transform: scale(1.05);
+}
+
+.tema-card.tempo {
+    background: linear-gradient(135deg,#003366,#3399ff);
+    color: white;
+}
+
+.tema-card.lab{
+    background: linear-gradient(135deg, #6a0dad, #00ffcc);
+    color: white;
+}

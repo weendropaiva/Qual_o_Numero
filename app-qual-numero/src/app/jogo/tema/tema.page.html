@@ -5,6 +5,38 @@
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  
+  <ion-header>
+  <ion-toolbar>
+    <ion-title>Escolha um Tema</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-grid>
+    <ion-row>
+      <ion-col size="12" size-md="6">
+        <ion-card (click)="selecionarTema('tempo')" class="tema-card tempo">
+          <ion-card-header>
+            <ion-card-title>Viagem no Tempo ⏳</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            Desafie o tempo e tente adivinhar o número perdido nas eras!
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+
+      <ion-col size="12" size-md="6">
+        <ion-card (click)="selecionarTema('lab')" class="tema-card lab">
+          <ion-card-header>
+            <ion-card-title>Laboratório Maluco 🧪</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            Entre nos experimentos malucos de um cientista insano!
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>
   
 </ion-content>
