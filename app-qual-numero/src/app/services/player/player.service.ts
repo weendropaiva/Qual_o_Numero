@@ -8,4 +8,12 @@ export class PlayerService {
   constructor() { }
 
   private nome: string = '';
+
+  setNome(nome: string) {
+    this.nome = nome;
+  }
+
+  getNome(): string {
+    return this.nome;
+  }
 }
