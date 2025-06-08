@@ -1,13 +1,27 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
-    <ion-title>nome-usuario</ion-title>
+    <ion-title>Qual é o seu Nome?</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">nome-usuario</ion-title>
-    </ion-toolbar>
-  </ion-header>
+  <ion-item>
+    <ion-label 
+    position="floating"
+    >
+     Nome do Jogador
+    </ion-label>
+    <ion-input {(ngModel)}="nome"
+    >
+
+    </ion-input>
+  </ion-item>
+
+  <ion-button
+  expand="block"
+  class="ion-margin-top"
+  (click)="comecarJogo()"
+  >
+  Começar o Desafio"!!!!
+  </ion-button>
 </ion-content>
