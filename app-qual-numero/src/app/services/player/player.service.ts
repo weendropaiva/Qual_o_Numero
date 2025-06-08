@@ -8,6 +8,7 @@ export class PlayerService {
   constructor() { }
 
   private nome: string = '';
+  private tema: string = '';
 
   setNome(nome: string) {
     this.nome = nome;
@@ -15,5 +16,13 @@ export class PlayerService {
 
   getNome(): string {
     return this.nome;
+  }
+
+  setTema(tema: string) {
+    this.tema = tema;
+  }
+
+  getTema(): string {
+    return this.tema;
   }
 }

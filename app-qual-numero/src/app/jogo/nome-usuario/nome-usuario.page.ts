@@ -30,9 +30,17 @@ export class NomeUsuarioPage {
   private playerService = inject(PlayerService);
 
   comecarJogo() {
-    if (this.nome.trim()) {
-      this.playerService.setNome(this.nome);
-      this.router.navigateByUrl('/jogo');
-    }
-  }
+  if (this.nome.trim()) {
+    this.playerService.setNome(this.nome);
+    const tema = this.playerService.getTema();
+
+    if (tema === 'tempo') {
+      this.router.navigateByUrl('/jogo-tema1');
+    } else if (tema === 'lab') {
+      this.router.navigateByUrl('/jogo-tema2');
+    } else {
+      console.error('Tema não definido!');
+    }
+  }
+}
 }

@@ -1,7 +1,10 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { IonContent, IonHeader, IonTitle, IonToolbar } from '@ionic/angular/standalone';
+import { PlayerService } from 'src/app/services/player/player.service';
+import { Router } from '@angular/router';
+import { DerrotaTema1Page } from '../derrota-tema-1/derrota-tema-1.page';
 
 @Component({
   selector: 'app-jogo-tema-1',
@@ -11,10 +14,43 @@ import { IonContent, IonHeader, IonTitle, IonToolbar } from '@ionic/angular/stan
   imports: [IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule]
 })
 export class JogoTema1Page implements OnInit {
+  private router = inject(Router);
+  private playerService = inject(PlayerService);
+  nomeJogador = this.playerService.getNome();
+  numeroCorreto = Math.floor(Math.random()* 50) + 1;
+
+  tentativa = '';
+  dica = '';
+  tentativaRestante = 5;
 
   constructor() { }
 
-  ngOnInit() {
-  }
+  ngOnInit() {}
+  verificarTentativa() {
+    const chute = Number(this.tentativa);
+
+    if (isNaN(chute)) {
+      this.dica = 'Digite um numero válido';
+      return;
+    }
+
+
+    if (chute == this.numeroCorreto) {
+      this.router.navigateByUrl('/vitoria');
+    }else {
+      this.tentativaRestante--;
+    
+
+    if (this.tentativaRestante== 0) {
+      this.router.navigateByUrl('/Derrota-tema-1')
+      return;
+    }
+
+    this.dica = chute < this.numeroCorreto ? 'Tente um Numero maior' : 'Tente um Numero menor'
+   }
+
+   this.tentativa = '';
+
+  }  
 
 }
