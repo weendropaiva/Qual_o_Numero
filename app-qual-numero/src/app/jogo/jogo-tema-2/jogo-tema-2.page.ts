@@ -1,7 +1,6 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { IonicModule, IonLabel } from '@ionic/angular';
 import {
   IonContent,
   IonHeader,
@@ -9,7 +8,8 @@ import {
   IonToolbar,
   IonItem,
   IonInput,
-  IonButton
+  IonButton,
+  IonLabel
 } from '@ionic/angular/standalone';
 import { PlayerService } from 'src/app/services/player/player.service';
 import { Router } from '@angular/router';
@@ -22,7 +22,6 @@ import { Router } from '@angular/router';
   imports: [
     CommonModule,
     FormsModule,
-    IonicModule,
     IonContent,
     IonHeader,
     IonTitle,
@@ -30,7 +29,7 @@ import { Router } from '@angular/router';
     IonItem,
     IonInput,
     IonButton,
-    
+    IonLabel  // <== Adicionei IonLabel aqui
   ]
 })
 export class JogoTema2Page implements OnInit {
