@@ -13,7 +13,7 @@ import { DerrotaTema1Page } from '../derrota-tema-1/derrota-tema-1.page';
   standalone: true,
   imports: [IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule]
 })
-export class JogoTema1Page implements OnInit {
+export class JogoTema2Page implements OnInit {
   private router = inject(Router);
   private playerService = inject(PlayerService);
   nomeJogador = this.playerService.getNome();
