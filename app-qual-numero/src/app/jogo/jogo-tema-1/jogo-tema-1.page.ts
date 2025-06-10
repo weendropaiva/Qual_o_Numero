@@ -51,31 +51,31 @@ export class JogoTema1Page implements OnInit {
     this.Cronometro();
   }
 
-  verificarTentativa() {
-    const chute = Number(this.tentativa);
+ verificarTentativa() {
+  const chute = Number(this.tentativa);
 
-    if (isNaN(chute)) {
-      this.dica = 'Digite um número válido';
+  if (isNaN(chute)) {
+    this.dica = 'Digite um número válido';
+    return;
+  }
+
+  if (chute === this.numeroCorreto) {
+    clearInterval(this.intervalo);
+    this.router.navigateByUrl('/vitoria');
+  } else {
+    this.tentativaRestante--;
+
+    if (this.tentativaRestante <= 0) {
+      clearInterval(this.intervalo);
+      this.router.navigateByUrl('/derrota-tema-1');  // tudo minúsculo
       return;
     }
 
-    if (chute === this.numeroCorreto) {
-      clearInterval(this.intervalo);
-      this.router.navigateByUrl('/vitoria');
-    } else {
-      this.tentativaRestante--;
-
-      if (this.tentativaRestante === 0) {
-        clearInterval(this.intervalo);
-        this.router.navigateByUrl('/Derrota-tema-1');
-        return;
-      }
-
-      this.dica = chute < this.numeroCorreto ? 'Tente um número maior' : 'Tente um número menor';
-    }
-
-    this.tentativa = '';
+    this.dica = chute < this.numeroCorreto ? 'Tente um número maior' : 'Tente um número menor';
   }
+
+  this.tentativa = '';
+}
 
   Cronometro() {
     this.tempoRestante = 40;

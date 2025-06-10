@@ -6,32 +6,34 @@
 
 <ion-content [fullscreen]="true" class="ion-padding">
   <ion-col size="12" size-md="6">
-  <ion-card class="tema-card tempo">
-    <ion-card-header>
-      <ion-card-title>Viagem no Tempo ⏳</ion-card-title>
-    </ion-card-header>
-    <ion-card-content>
-      Desafie o tempo e tente adivinhar o número perdido nas eras!
-      <ion-button expand="block" class="ion-margin-top" routerLink="/jogo-tema-1">
-        Jogar
-      </ion-button>
-    </ion-card-content>
-  </ion-card>
-</ion-col>
+    <ion-card class="tema-card tempo">
+      <ion-card-header>
+        <ion-card-title>Viagem no Tempo ⏳</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        Desafie o tempo e tente adivinhar o número perdido nas eras!
+        <ion-button expand="block" (click)="navegarJogoTema1()">
+          Jogar
+        </ion-button>
 
-<ion-col size="12" size-md="6">
-  <ion-card class="tema-card lab">
-    <ion-card-header>
-      <ion-card-title>Laboratório Maluco 🧪</ion-card-title>
-    </ion-card-header>
-    <ion-card-content>
-      Entre nos experimentos malucos de um cientista insano!
-      <ion-button expand="block" class="ion-margin-top" routerLink="/jogo-tema-2">
-        Jogar
-      </ion-button>
-    </ion-card-content>
-  </ion-card>
-</ion-col>
+      </ion-card-content>
+    </ion-card>
+  </ion-col>
+
+  <ion-col size="12" size-md="6">
+    <ion-card class="tema-card lab">
+      <ion-card-header>
+        <ion-card-title>Laboratório Maluco 🧪</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        Entre nos experimentos malucos de um cientista insano!
+        <ion-button expand="block" class="ion-margin-top" routerLink="/jogo-tema-2">
+          Jogar
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+  </ion-col>
+
 
 
 </ion-content>

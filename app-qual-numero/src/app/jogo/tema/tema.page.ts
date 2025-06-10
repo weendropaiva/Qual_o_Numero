@@ -57,8 +57,12 @@ export class TemaPage implements OnInit {
 
   ngOnInit() {}
 
-  selecionarTema(tema: string) {
-    this.temaservice.setTema(tema);
-    this.router.navigate(['/nome']);
-  }
+  navegarJogoTema1() {
+  this.router.navigate(['/jogo-tema-1']);
+}
+  navegarJogoTema2() {
+  this.router.navigate(['/jogo-tema-2']);
+}
+
+
 }
