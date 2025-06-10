@@ -1,6 +1,26 @@
 .tempo-bg {
-    background-image: url('/assest/tempo-bg.jpg');
-    background-size: cover;
-    color: #fff;
-    ;
+  background: linear-gradient(to right, #f0f8ff, #d2e0f0);
+  color: #0d3b66;
+  text-align: center;
+  font-family: 'Georgia', serif;
+}
+
+ion-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+ion-button {
+  --background: #0077cc;
+  --background-hover: #005fa3;
+  --border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+ion-button:hover {
+  transform: scale(1.05);
+}
+
+h2, p {
+  margin: 1rem 0;
 }
