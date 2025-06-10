@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 
-// Componentes standalone do Ionic
+
 import {
   IonContent,
   IonHeader,
@@ -18,10 +18,12 @@ import {
   IonCard,
   IonCardHeader,
   IonCardTitle,
-  IonCardContent
+  IonCardContent,
+  IonRouterLink
 } from '@ionic/angular/standalone';
 
 import { TemaService } from 'src/app/services/tema/tema.service';
+import { IonicModule } from '@ionic/angular';
 
 @Component({
   selector: 'app-tema',
@@ -44,7 +46,9 @@ import { TemaService } from 'src/app/services/tema/tema.service';
     IonCard,
     IonCardHeader,
     IonCardTitle,
-    IonCardContent
+    IonCardContent,
+    IonRouterLink
+    
   ]
 })
 export class TemaPage implements OnInit {

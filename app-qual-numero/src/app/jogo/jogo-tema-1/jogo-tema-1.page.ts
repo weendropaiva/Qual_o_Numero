@@ -1,17 +1,18 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { IonContent, IonHeader, IonTitle, IonToolbar } from '@ionic/angular/standalone';
+import { IonContent, IonHeader, IonTitle, IonToolbar, IonItem, IonInput} from '@ionic/angular/standalone';
 import { PlayerService } from 'src/app/services/player/player.service';
 import { Router } from '@angular/router';
 import { DerrotaTema1Page } from '../derrota-tema-1/derrota-tema-1.page';
+import { IonicModule, IonLabel } from '@ionic/angular';
 
 @Component({
   selector: 'app-jogo-tema-1',
   templateUrl: './jogo-tema-1.page.html',
   styleUrls: ['./jogo-tema-1.page.scss'],
   standalone: true,
-  imports: [IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule]
+  imports: [IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule, IonItem, IonInput, IonicModule]
 })
 export class JogoTema1Page implements OnInit {
   private router = inject(Router);

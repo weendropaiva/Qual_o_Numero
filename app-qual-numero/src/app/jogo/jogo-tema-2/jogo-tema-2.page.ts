@@ -1,56 +1,98 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { IonContent, IonHeader, IonTitle, IonToolbar } from '@ionic/angular/standalone';
+import { IonicModule, IonLabel } from '@ionic/angular';
+import {
+  IonContent,
+  IonHeader,
+  IonTitle,
+  IonToolbar,
+  IonItem,
+  IonInput,
+  IonButton
+} from '@ionic/angular/standalone';
 import { PlayerService } from 'src/app/services/player/player.service';
 import { Router } from '@angular/router';
-import { DerrotaTema1Page } from '../derrota-tema-1/derrota-tema-1.page';
 
 @Component({
-  selector: 'app-jogo-tema-1',
-  templateUrl: './jogo-tema-1.page.html',
-  styleUrls: ['./jogo-tema-1.page.scss'],
+  selector: 'app-jogo-tema-2',
+  templateUrl: './jogo-tema-2.page.html',
+  styleUrls: ['./jogo-tema-2.page.scss'],
   standalone: true,
-  imports: [IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule]
+  imports: [
+    CommonModule,
+    FormsModule,
+    IonicModule,
+    IonContent,
+    IonHeader,
+    IonTitle,
+    IonToolbar,
+    IonItem,
+    IonInput,
+    IonButton,
+    
+  ]
 })
 export class JogoTema2Page implements OnInit {
   private router = inject(Router);
   private playerService = inject(PlayerService);
+
   nomeJogador = this.playerService.getNome();
-  numeroCorreto = Math.floor(Math.random()* 50) + 1;
+  numeroCorreto = Math.floor(Math.random() * 50) + 1;
 
   tentativa = '';
   dica = '';
   tentativaRestante = 5;
+  tempoRestante = 40;
+  intervalo: any;
+  experimento = 1; 
 
-  constructor() { }
+  constructor() {}
 
-  ngOnInit() {}
+  ngOnInit() {
+    this.Cronometro();
+  }
+
   verificarTentativa() {
     const chute = Number(this.tentativa);
 
     if (isNaN(chute)) {
-      this.dica = 'Digite um numero válido';
+      this.dica = 'Digite um número válido';
       return;
     }
-
 
     if (chute == this.numeroCorreto) {
-      this.router.navigateByUrl('/vitoria-tema-2');
-    }else {
+      clearInterval(this.intervalo);
+      this.router.navigateByUrl('/vitoria');
+    } else {
       this.tentativaRestante--;
-    
 
-    if (this.tentativaRestante== 0) {
-      this.router.navigateByUrl('/Derrota-tema-2')
-      return;
+      if (this.tentativaRestante === 0) {
+        clearInterval(this.intervalo);
+        this.router.navigateByUrl('/derrota-tema-2');
+        return;
+      }
+
+      this.dica = chute < this.numeroCorreto ? 'Tente um número maior' : 'Tente um número menor';
     }
 
-    this.dica = chute < this.numeroCorreto ? 'Tente um Numero maior' : 'Tente um Numero menor'
-   }
+    this.tentativa = '';
+  }
 
-   this.tentativa = '';
-   
-  }  
+  Cronometro() {
+    this.tempoRestante = 40;
 
+    this.intervalo = setInterval(() => {
+      this.tempoRestante--;
+
+      if (this.tempoRestante <= 0) {
+        clearInterval(this.intervalo);
+        this.dica = 'Seu tempo está por um fio!';
+
+        setTimeout(() => {
+          this.router.navigateByUrl('/derrota-tema-2');
+        }, 2000);
+      }
+    }, 1000);
+  }
 }

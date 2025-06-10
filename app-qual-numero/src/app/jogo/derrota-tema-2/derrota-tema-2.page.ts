@@ -6,8 +6,8 @@ import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-derrota-tema-1',
-  templateUrl: './derrota-tema-1.page.html',
-  styleUrls: ['./derrota-tema-1.page.scss'],
+  templateUrl: './derrota-tema-2.page.html',
+  styleUrls: ['./derrota-tema-2.page.scss'],
   standalone: true,
   imports: [IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule, IonButton]
 })

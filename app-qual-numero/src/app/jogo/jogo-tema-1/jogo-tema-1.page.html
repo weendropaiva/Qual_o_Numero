@@ -13,11 +13,11 @@
 
   <ion-item>
     <ion-label position="floating">Seu palpite</ion-label>
-    <ion-input type="number" [(ngModel)]="palpite"></ion-input>
+    <ion-input type="number" [(ngModel)]="tentativa"></ion-input>
   </ion-item>
 
-  <ion-button expand="block" class="ion-margin-top" (click)="verificarPalpite()">Enviar</ion-button>
+  <ion-button expand="block" class="ion-margin-top" (click)="verificarTentativa()">Enviar</ion-button>
 
   <p *ngIf="dica">{{ dica }}</p>
-  <p>Tentativas restantes: {{ tentativas }}</p>
+  <p>Tentativas restantes: {{   tentativaRestante}}</p>
 </ion-content>
