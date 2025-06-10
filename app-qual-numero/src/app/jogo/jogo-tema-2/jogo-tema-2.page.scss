@@ -1,6 +1,27 @@
 .lab-bg {
-background-image: url('/assest/lab-bg.jpg');
-    background-size: cover;
-    color: #fff;
-    ;
-}    
+  background: linear-gradient(to right, #fff1eb, #ace0f9);
+  color: #3c096c;
+  font-family: 'Courier New', monospace;
+  text-align: center;
+}
+
+ion-title {
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: #560bad;
+}
+
+ion-button {
+  --background: #f72585;
+  --background-hover: #b5179e;
+  --border-radius: 14px;
+  transition: all 0.3s ease;
+}
+
+ion-button:hover {
+  transform: scale(1.05);
+}
+
+h2, p {
+  margin: 1rem 0;
+}
