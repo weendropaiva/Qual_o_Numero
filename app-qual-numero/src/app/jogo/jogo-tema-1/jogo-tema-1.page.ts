@@ -22,35 +22,56 @@ export class JogoTema1Page implements OnInit {
   tentativa = '';
   dica = '';
   tentativaRestante = 5;
+  tempoRestante = 40;
+  intervalo: any;
 
   constructor() { }
 
-  ngOnInit() {}
+  ngOnInit() {
+    this.Cronometro();
+  }
   verificarTentativa() {
-    const chute = Number(this.tentativa);
+  const chute = Number(this.tentativa);
 
-    if (isNaN(chute)) {
-      this.dica = 'Digite um numero válido';
+  if (isNaN(chute)) {
+    this.dica = 'Digite um número válido';
+    return;
+  }
+
+  if (chute == this.numeroCorreto) {
+    clearInterval(this.intervalo);  
+    this.router.navigateByUrl('/vitoria');
+  } else {
+    this.tentativaRestante--;
+
+    if (this.tentativaRestante == 0) {
+      clearInterval(this.intervalo);  
+      this.router.navigateByUrl('/Derrota-tema-1');
       return;
     }
 
+    this.dica = chute < this.numeroCorreto ? 'Tente um número maior' : 'Tente um número menor';
+  }
 
-    if (chute == this.numeroCorreto) {
-      this.router.navigateByUrl('/vitoria');
-    }else {
-      this.tentativaRestante--;
-    
+  this.tentativa = '';
+}
 
-    if (this.tentativaRestante== 0) {
-      this.router.navigateByUrl('/Derrota-tema-1')
-      return;
+Cronometro() {
+  this.tempoRestante = 40;
+
+  this.intervalo = setInterval(() => {
+    this.tempoRestante--;
+
+    if (this.tempoRestante <= 0) {
+      clearInterval(this.intervalo);
+      this.dica = 'Seu Tempo esta por um Fio !!!!!';
+
+      
+      setTimeout(() => {
+        this.router.navigateByUrl('/derrota');
+      }, 2000);
     }
-
-    this.dica = chute < this.numeroCorreto ? 'Tente um Numero maior' : 'Tente um Numero menor'
-   }
-
-   this.tentativa = '';
-
-  }  
+  }, 1000);
+}
 
 }

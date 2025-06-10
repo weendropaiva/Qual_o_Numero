@@ -1,7 +1,8 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { IonContent, IonHeader, IonTitle, IonToolbar } from '@ionic/angular/standalone';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-derrota-tema-1',
@@ -16,5 +17,16 @@ export class DerrotaTema1Page implements OnInit {
 
   ngOnInit() {
   }
+ 
 
+   private  router = inject(Router);
+
+  jogarNovamente() {
+    this.router.navigateByUrl('/jogo-tema-1');
+  }
+
+  desistir() {
+    this.router.navigateByUrl('/tema');
+  }
 }
+
