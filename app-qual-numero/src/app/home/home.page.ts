@@ -8,7 +8,7 @@ import { IonHeader, IonToolbar, IonTitle, IonContent,IonButton,IonItem } from '@
   templateUrl: 'home.page.html',
   styleUrls: ['home.page.scss'],
   
-  imports: [IonHeader, IonToolbar, IonTitle, IonContent,IonButton, IonItem, RouterLink ],
+  imports: [IonHeader, IonToolbar, IonTitle, IonContent,IonButton, RouterLink ]
 })
 export class HomePage {
   constructor() {}

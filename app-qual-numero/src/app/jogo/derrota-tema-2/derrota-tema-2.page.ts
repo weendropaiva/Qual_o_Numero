@@ -22,7 +22,7 @@ export class DerrotaTema2Page implements OnInit {
    private  router = inject(Router);
 
   jogarNovamente() {
-    this.router.navigateByUrl('/jogo-tema-1');
+    this.router.navigateByUrl('/jogo-tema-2');
   }
 
   desistir() {

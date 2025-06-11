@@ -24,6 +24,7 @@ import {
 
 import { TemaService } from 'src/app/services/tema/tema.service';
 import { IonicModule } from '@ionic/angular';
+import { PlayerService } from 'src/app/services/player/player.service';
 
 @Component({
   selector: 'app-tema',
@@ -37,25 +38,32 @@ import { IonicModule } from '@ionic/angular';
     IonHeader,
     IonTitle,
     IonToolbar,
-    IonItem,
+    
     IonButton,
-    IonSelect,
-    IonGrid,
-    IonRow,
+    
+    
+   
     IonCol,
     IonCard,
     IonCardHeader,
     IonCardTitle,
     IonCardContent,
-    IonRouterLink
+    
     
   ]
 })
 export class TemaPage implements OnInit {
+  nomeUsuario: string = ''
 
-  constructor(private temaservice: TemaService, private router: Router) {}
+  constructor(
+  
+    private router: Router,
+    private playerservice: PlayerService
+  ) {}
 
-  ngOnInit() {}
+  ngOnInit() {
+    this.nomeUsuario = this.playerservice.getNome()
+  }
 
   navegarJogoTema1() {
   this.router.navigate(['/jogo-tema-1']);

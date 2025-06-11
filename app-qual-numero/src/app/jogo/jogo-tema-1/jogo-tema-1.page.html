@@ -12,7 +12,7 @@
   <p>Tente encontrar o número perdido nas eras históricas!</p>
 
   <ion-item>
-    <ion-label position="floating">Seu palpite</ion-label>
+    <ion-label position="floating" >Seu palpite</ion-label>
     <ion-input type="number" [(ngModel)]="tentativa"></ion-input>
   </ion-item>
 
@@ -20,4 +20,12 @@
 
   <p *ngIf="dica">{{ dica }}</p>
   <p>Tentativas restantes: {{   tentativaRestante}}</p>
+
+   <ion-button expand="block" class="ion-margin-top" (click)="novoJogo()">Gerar Novo Jogo</ion-button>
+
+  <ion-button (click)="mostrarNumeroCorreto()">Ver número correto (DEBUG)</ion-button>
+
+
+
+   
 </ion-content>

@@ -5,6 +5,7 @@
 </ion-header>
 
 <ion-content [fullscreen]="true" class="ion-padding">
+  <p>Olá {{nomeUsuario}} Escolha um Tema Para seu Desafio</p>
   <ion-col size="12" size-md="6">
     <ion-card class="tema-card tempo">
       <ion-card-header>
@@ -27,7 +28,7 @@
       </ion-card-header>
       <ion-card-content>
         Entre nos experimentos malucos de um cientista insano!
-        <ion-button expand="block" class="ion-margin-top" routerLink="/jogo-tema-2">
+        <ion-button expand="block" (click)="navegarJogoTema2()">
           Jogar
         </ion-button>
       </ion-card-content>

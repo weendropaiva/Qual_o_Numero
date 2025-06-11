@@ -29,7 +29,7 @@ import { Router } from '@angular/router';
     IonItem,
     IonInput,
     IonButton,
-    IonLabel  // <== Adicionei IonLabel aqui
+    IonLabel 
   ]
 })
 export class JogoTema2Page implements OnInit {
@@ -41,14 +41,30 @@ export class JogoTema2Page implements OnInit {
 
   tentativa = '';
   dica = '';
-  tentativaRestante = 5;
-  tempoRestante = 40;
+  tentativaRestante = 7;
+  tempoRestante = 35;
   intervalo: any;
   experimento = 1; 
 
   constructor() {}
+  ngOnInit(): void {
+    this.iniciarJogo();
+  }
 
-  ngOnInit() {
+  
+   iniciarJogo() {
+    this.numeroCorreto = Math.floor(Math.random() * 50) + 1;
+    this.tentativaRestante = 7;
+    this.tempoRestante = 50;
+    this.dica = '';
+    this.tentativa = '';
+
+    console.log('Número correto é:', this.numeroCorreto); 
+
+    if (this.intervalo) {
+      clearInterval(this.intervalo);
+    }
+
     this.Cronometro();
   }
 
@@ -60,13 +76,13 @@ export class JogoTema2Page implements OnInit {
       return;
     }
 
-    if (chute == this.numeroCorreto) {
+    if (chute === this.numeroCorreto) {
       clearInterval(this.intervalo);
-      this.router.navigateByUrl('/vitoria');
+      this.router.navigateByUrl('/vitoria-tema-2');
     } else {
       this.tentativaRestante--;
 
-      if (this.tentativaRestante === 0) {
+      if (this.tentativaRestante <= 0) {
         clearInterval(this.intervalo);
         this.router.navigateByUrl('/derrota-tema-2');
         return;
@@ -79,19 +95,25 @@ export class JogoTema2Page implements OnInit {
   }
 
   Cronometro() {
-    this.tempoRestante = 40;
-
     this.intervalo = setInterval(() => {
       this.tempoRestante--;
 
       if (this.tempoRestante <= 0) {
         clearInterval(this.intervalo);
-        this.dica = 'Seu tempo está por um fio!';
+        this.dica = 'Seu tempo acabou!';
 
         setTimeout(() => {
           this.router.navigateByUrl('/derrota-tema-2');
         }, 2000);
       }
     }, 1000);
+  }
+
+  novoJogo() {
+    location.reload();
+  }
+
+  mostrarNumeroCorreto(){
+    console.log('numero:', this.numeroCorreto)
   }
 }
