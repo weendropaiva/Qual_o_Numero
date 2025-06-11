@@ -9,7 +9,8 @@ export const routes: Routes = [
     path: '',
     redirectTo: 'home',
     pathMatch: 'full',
-  },  {
+  },
+  {
     path: 'tema',
     loadComponent: () => import('./jogo/tema/tema.page').then( m => m.TemaPage)
   },
@@ -34,7 +35,7 @@ export const routes: Routes = [
     loadComponent: () => import('./jogo/vitoria-tema-2/vitoria-tema-2.page').then( m => m.VitoriaTema2Page)
   },
   {
-    path: 'derrota-tema-1',
+    path: 'derrota-tema-1/:numeroCorreto:',
     loadComponent: () => import('./jogo/derrota-tema-1/derrota-tema-1.page').then( m => m.DerrotaTema1Page)
   },
   {

@@ -47,18 +47,25 @@ export class JogoTema1Page implements OnInit {
 
   constructor() {}
 
+  ionViewWillEnter() {
+    console.log('teste')
+    this.novoJogo()
+  }
+
+
+
   ngOnInit() {
     this.iniciarJogo();
   }
 
   iniciarJogo() {
-    this.numeroCorreto = Math.floor(Math.random() * 50) + 1;
-    this.tentativaRestante = 7;
-    this.tempoRestante = 50;
-    this.dica = '';
-    this.tentativa = '';
+    // this.numeroCorreto = Math.floor(Math.random() * 50) + 1;
+    // this.tentativaRestante = 7;
+    // this.tempoRestante = 50;
+    // this.dica = '';
+    // this.tentativa = '';
 
-    console.log('Número correto é:', this.numeroCorreto); 
+    // console.log('Número correto é:', this.numeroCorreto); 
 
     if (this.intervalo) {
       clearInterval(this.intervalo);
@@ -83,7 +90,7 @@ export class JogoTema1Page implements OnInit {
 
       if (this.tentativaRestante <= 0) {
         clearInterval(this.intervalo);
-        this.router.navigateByUrl('/derrota-tema-1');
+        this.router.navigateByUrl(`derrota-tema-1/${this.numeroCorreto}`);
         return;
       }
 
@@ -102,14 +109,20 @@ export class JogoTema1Page implements OnInit {
         this.dica = 'Seu tempo acabou!';
 
         setTimeout(() => {
-          this.router.navigateByUrl('/derrota-tema-1');
+          this.router.navigateByUrl(`derrota-tema-1/${this.numeroCorreto}`);
         }, 2000);
       }
     }, 1000);
   }
 
   novoJogo() {
-    location.reload();
+    this.numeroCorreto = Math.floor(Math.random() * 50) + 1;
+    this.tentativaRestante = 7;
+    this.tempoRestante = 50;
+    this.dica = '';
+    this.tentativa = '';
+
+    console.log('Número correto é:', this.numeroCorreto); 
   }
 
   mostrarNumeroCorreto(){
