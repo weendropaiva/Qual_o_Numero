@@ -55,25 +55,10 @@ export class JogoTema1Page implements OnInit {
 
 
   ngOnInit() {
-    this.iniciarJogo();
+    this.novoJogo();
   }
 
-  iniciarJogo() {
-    // this.numeroCorreto = Math.floor(Math.random() * 50) + 1;
-    // this.tentativaRestante = 7;
-    // this.tempoRestante = 50;
-    // this.dica = '';
-    // this.tentativa = '';
-
-    // console.log('Número correto é:', this.numeroCorreto); 
-
-    if (this.intervalo) {
-      clearInterval(this.intervalo);
-    }
-
-    this.Cronometro();
-  }
-
+  
   verificarTentativa() {
     const chute = Number(this.tentativa);
 
@@ -122,7 +107,12 @@ export class JogoTema1Page implements OnInit {
     this.dica = '';
     this.tentativa = '';
 
+    if (this.intervalo) {
+      clearInterval(this.intervalo);
+    }
+
     console.log('Número correto é:', this.numeroCorreto); 
+    this.Cronometro();
   }
 
   mostrarNumeroCorreto(){
