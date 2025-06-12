@@ -1,12 +1,19 @@
 <ion-header>
-  <ion-toolbar>
-    <ion-title>Você Venceu! 🎉</ion-title>
+  <ion-toolbar color="primary">
+    <ion-title>🎉Vitória Temporal🎉</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="ion-padding">
-  <h2>Parabéns, você acertou o número!</h2>
+<ion-content class="ion-padding vitoria-tempo-bg" fullscreen>
+  <div class="container">
+    <div class="relogio-animado" aria-label="Relogio girando"></div>
 
-  <ion-button expand="block" (click)="jogarNovamente()">Jogar Novamente</ion-button>
-  <ion-button expand="block" color="danger" (click)="desistir()">Desistir</ion-button>
+  
+      <h1 class="menssagem-vitoria"> Prabéns Viajante do Tempo! <br>Você acertou o número!<br></h1>
+      <p class="subtitulo">Você encontrou o número perdido nas eras históricas!!⏳</p>
+  
+  
+  <ion-button expand="block"  class="btn-animado" (click)="jogarNovamente()">Jogar Novamente</ion-button>
+  <ion-button expand="block" color="medium" class="btn-animado" (click)="desistir()">Desistir</ion-button>
+  </div>
 </ion-content>
