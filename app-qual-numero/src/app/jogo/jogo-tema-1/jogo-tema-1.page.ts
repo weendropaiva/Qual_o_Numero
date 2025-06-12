@@ -22,7 +22,6 @@ import { Router, RouterLink } from '@angular/router';
   imports: [
     CommonModule,
     FormsModule,
-    
     IonContent,
     IonHeader,
     IonTitle,
@@ -31,6 +30,8 @@ import { Router, RouterLink } from '@angular/router';
     IonInput,
     IonLabel,
     IonButton
+    
+    
   ]
 })
 export class JogoTema1Page implements OnInit {

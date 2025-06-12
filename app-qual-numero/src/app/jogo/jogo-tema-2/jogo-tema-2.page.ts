@@ -37,8 +37,7 @@ export class JogoTema2Page implements OnInit {
   private playerService = inject(PlayerService);
 
   nomeJogador = this.playerService.getNome();
-  numeroCorreto = Math.floor(Math.random() * 50) + 1;
-
+  numeroCorreto!: number;
   tentativa = '';
   dica = '';
   tentativaRestante = 7;
@@ -46,26 +45,15 @@ export class JogoTema2Page implements OnInit {
   intervalo: any;
   experimento = 1; 
 
+
+
+   ionViewWillEnter() {
+     this.novoJogo()
+   }
+
   constructor() {}
-  ngOnInit(): void {
-    this.iniciarJogo();
-  }
-
-  
-   iniciarJogo() {
-    this.numeroCorreto = Math.floor(Math.random() * 50) + 1;
-    this.tentativaRestante = 7;
-    this.tempoRestante = 50;
-    this.dica = '';
-    this.tentativa = '';
-
-    console.log('Número correto é:', this.numeroCorreto); 
-
-    if (this.intervalo) {
-      clearInterval(this.intervalo);
-    }
-
-    this.Cronometro();
+  ngOnInit() {
+    this.novoJogo();
   }
 
   verificarTentativa() {
@@ -84,7 +72,7 @@ export class JogoTema2Page implements OnInit {
 
       if (this.tentativaRestante <= 0) {
         clearInterval(this.intervalo);
-        this.router.navigateByUrl('/derrota-tema-2');
+        this.router.navigateByUrl(`derrota-tema-2/${this.numeroCorreto}`);
         return;
       }
 
@@ -103,14 +91,27 @@ export class JogoTema2Page implements OnInit {
         this.dica = 'Seu tempo acabou!';
 
         setTimeout(() => {
-          this.router.navigateByUrl('/derrota-tema-2');
+          this.router.navigateByUrl(`derrota-tema-2/${this.numeroCorreto}`);
         }, 2000);
       }
     }, 1000);
   }
 
   novoJogo() {
-    location.reload();
+    this.numeroCorreto = Math.floor(Math.random() * 50) + 1;
+    this.tentativaRestante = 7;
+    this.tempoRestante = 50;
+    this.dica = '';
+    this.tentativa = '';
+
+    console.log('Número correto é:', this.numeroCorreto); 
+
+    if (this.intervalo) {
+      clearInterval(this.intervalo);
+    }
+
+    this.Cronometro();
+    
   }
 
   mostrarNumeroCorreto(){

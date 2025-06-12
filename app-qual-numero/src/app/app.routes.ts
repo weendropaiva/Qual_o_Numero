@@ -39,7 +39,7 @@ export const routes: Routes = [
     loadComponent: () => import('./jogo/derrota-tema-1/derrota-tema-1.page').then( m => m.DerrotaTema1Page)
   },
   {
-    path: 'derrota-tema-2',
+    path: 'derrota-tema-2/:numeroCorreto',
     loadComponent: () => import('./jogo/derrota-tema-2/derrota-tema-2.page').then( m => m.DerrotaTema2Page)
   },
 
