@@ -1,10 +1,103 @@
-ion-content {
-  background: linear-gradient(to right, #ffecd2, #fcb69f);
+.derrota-tempo-bg {
+  background: linear-gradient(135deg, #000000, #1a1a1a);
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   text-align: center;
+  font-family: 'Orbitron', sans-serif;
+  height: 100%;
+  animation: fadeIn 1.2s ease-in-out;
 }
 
-h2 {
-  margin-top: 20px;
-  font-size: 1.5rem;
-  color: #6b0505;
+.mensagem-derrota{
+  max-width: 90%;
+  margin: 0 auto;
+}
+
+.titulo-derrota {
+  color: #ff003c;
+  font-size: 1.8rem;
+  animation: fadeInDown 1s ease forwards;
+}
+
+.subtitulo{
+  font-size: 1rem;
+  margin-bottom: 20px;
+  animation: fadeIn 1.2s ease forwards;
+}
+
+.portal-quebrado {
+  margin: 30px auto;
+  width: 100px;
+  height: 100px;
+  border: 8px dashed #ff003c;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+  box-shadow: 0 0 20px #ff003c;
+}
+
+.btn-jogarNovamente,
+.btn-desistir {
+  margin-top: 15px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  border-radius: 10px;
+  text-transform: uppercase;
+  animation: fadeInUp 1.4s ease forwards;
+}
+
+.btn-jogarNovamente{
+  --background: #2196f3;
+  --background-activated: #1a73e8;
+  --color: white;
+}
+
+.btn-desistir {
+  --background: #e53935;
+  --background-activated: #c62828;
+  --color: white;
+}
+
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 10px #ff003c;
+  }
+  50% {
+    transform: scale(1.1);
+    box-shadow: 0 0 30px #ff003c;
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 10px #ff003c;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
