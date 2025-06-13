@@ -1,21 +1,17 @@
 <ion-header>
-  <ion-toolbar color="dark">
-    <ion-title>Falha Temporal </ion-title>
-
+  <ion-toolbar class="toolbar-temporal">
+    <ion-title>Falha Temporal ⏳</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content class="derrota-tempo-bg">
-  <div class="menssagem-derrota">
-    <h2 titulo-derrota>O número se perdeu no tempo...</h2>
-    <p class="subtitulo">Infelizmente o Numero se Perdeu nas eras Historicas</p>
-
-
+  <div class="conteudo-central">
+    <h1 class="titulo-derrota"> O número se perdeu no tempo...</h1>
+    <p class="mensagem-derrota">Infelizmente, o número se perdeu nas eras históricas.</p>
 
     <div class="portal-quebrado"></div>
 
-    <ion-button expand="block" class="btn-jogarNovamente" (click)="jogarNovamente()">Tentar Novamente</ion-button>
-    <ion-button expand="block" color="danger" class="btn-desistir" (click)="desistir()">Desistir</ion-button>
+    <ion-button expand="block" class="btn-reiniciar" (click)="jogarNovamente()"> Tentar Novamente</ion-button>
+    <ion-button expand="block" color="danger" class="btn-desistir" (click)="desistir()"> Desistir</ion-button>
   </div>
 </ion-content>
-<ion-header>
