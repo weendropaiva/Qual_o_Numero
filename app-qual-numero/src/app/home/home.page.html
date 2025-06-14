@@ -1,22 +1,21 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Quess the number: O Desafio Interdimensional
+<ion-header translucent="true">
+  <ion-toolbar color="dark">
+    <ion-title class="titulo-inicial">
+      Desafio Numérico 
     </ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true" class="inicio-jogo-bg ">
-  
-  <div class="container">
-    <h2 class="titulo">Você está pronto para viajar no tempo<br> ou enfrentar experimentos malucos?</h2>
+<ion-content class="pagina-inicial">
+  <div class="conteudo-central fade-in">
+    <h1 class="titulo">Adivinhe o Número Secreto</h1>
+    <p class="descricao">
+      Você tem o que é preciso para descobrir?<br>
+      Prepare-se para o desafio!
+    </p>
 
-    <div class="portal-animado"></div>
-
-     <ion-button expand="block" color="primary" routerLink="/nome-usuario" class="botao-inicio">
-      Clique Aqui Para se Desafiar!!
-     </ion-button>
+    <ion-button expand="block" class="botao-jogar" (click)="iniciarJogo()">
+      Iniciar Desafio
+    </ion-button>
   </div>
-    
-  
 </ion-content>
