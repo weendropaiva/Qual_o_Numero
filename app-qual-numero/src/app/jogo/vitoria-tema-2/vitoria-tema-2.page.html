@@ -1,12 +1,23 @@
 <ion-header>
-  <ion-toolbar>
-    <ion-title>Você Venceu! 🎉</ion-title>
+  <ion-toolbar color="warning">
+    <ion-title class="titulo-laboratorio">Experimento Concluído com Sucesso! ⚙️✨</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="ion-padding">
-  <h2>Parabéns, você acertou o número!</h2>
+<ion-content class="ion-padding fundo-vitoria-laboratorio">
+  <div class="brilho-quimico"></div>
 
-  <ion-button expand="block" (click)="jogarNovamente()">Jogar Novamente</ion-button>
-  <ion-button expand="block" color="danger" (click)="desistir()">Desistir</ion-button>
+  <h2 class="mensagem-vitoria">Parabéns, Gênio da Ciência! 🧪</h2>
+  <p class="descricao">Você estabilizou a fórmula secreta e salvou o Laboratório Maluco!</p>
+
+  <div class="frasco-borbulhante">
+    <div class="bolha"></div>
+    <div class="bolha atraso"></div>
+    <div class="bolha atraso-maior"></div>
+  </div>
+
+  <div class="botoes">
+    <ion-button expand="block" color="success" (click)="jogarNovamente()">NOVO EXPERIMENTO</ion-button>
+    <ion-button expand="block" color="medium" (click)="desistir()">SAIR DO LABORATÓRIO</ion-button>
+  </div>
 </ion-content>

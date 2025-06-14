@@ -1,10 +1,99 @@
-ion-content {
-  background: linear-gradient(to right, #ffdde1, #ee9ca7);
+.fundo-derrota-laboratorio {
+  background: linear-gradient(to bottom, #3a0d0d, #000000);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   text-align: center;
+  padding: 40px 20px 60px;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
 }
 
-h2 {
-  margin-top: 20px;
-  font-size: 1.5rem;
-  color: #990000;
+.explosao-quimica {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100%;
+  background: radial-gradient(circle, rgba(255, 0, 0, 0.2) 0%, transparent 80%);
+  animation: piscarExplosao 2s infinite;
+  z-index: 0;
+}
+
+@keyframes piscarExplosao {
+  0%, 100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+.mensagem-derrota,
+.descricao,
+.frasco-quebrado,
+.botoes {
+  z-index: 1;
+}
+
+.frasco-quebrado {
+  width: 80px;
+  height: 120px;
+  margin: 40px auto;
+  background: #f55;
+  border: 4px solid #900;
+  border-radius: 40% 40% 20% 20%;
+  position: relative;
+  box-shadow: 0 0 20px red;
+  animation: tremer 0.5s infinite;
+}
+
+.rache {
+  position: absolute;
+  width: 2px;
+  height: 60px;
+  background: #000;
+  top: 30px;
+  left: 50%;
+  transform: translateX(-50%) rotate(20deg);
+}
+
+.fumaça {
+  width: 40px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: subirFumaca 3s ease-in-out infinite;
+}
+
+@keyframes subirFumaca {
+  0% {
+    transform: translateX(-50%) translateY(0);
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateX(-50%) translateY(-50px);
+    opacity: 0;
+  }
+}
+
+@keyframes tremer {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-2px); }
+  50% { transform: translateX(2px); }
+  75% { transform: translateX(-2px); }
+  100% { transform: translateX(0); }
+}
+
+.botoes {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 40px;
 }

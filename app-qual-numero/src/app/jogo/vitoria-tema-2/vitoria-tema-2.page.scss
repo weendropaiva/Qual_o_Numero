@@ -1,19 +1,122 @@
-ion-content {
-  background: linear-gradient(to right, #c9ffbf, #ffafbd);
+.fundo-vitoria-laboratorio {
+  background: linear-gradient(135deg, #ffeecc, #ffcc99);
+  color: #333;
+  text-align: center;
+  animation: aparecer 1s ease-in-out;
+  min-height: 100%;
+  position: relative;
+  overflow: hidden;
+  padding-top: 80px; 
+}
+.titulo-laboratorio {
+  font-weight: bold;
+  font-size: 1.4rem;
   text-align: center;
 }
 
-h2 {
-  margin-top: 20px;
-  font-size: 1.5rem;
-  color: #2d2d2d;
+.mensagem-vitoria {
+  margin-top: 30px;
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #d35400;
+  animation: subir 1.2s ease forwards;
 }
 
-.vitoria-container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  height: 100%;
-  animation: fadeIn 1s ease-in-out;
+.descricao {
+  font-size: 1.1rem;
+  margin: 10px 20px 30px;
+  animation: subir 1.4s ease forwards;
+}
+
+.brilho-quimico {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 20px;
+  background: repeating-linear-gradient(45deg, #fffacd, #fffacd 10px, #f39c12 10px, #f39c12 20px);
+  animation: brilhoAnimado 2s linear infinite;
+}
+
+.frasco-borbulhante {
+  position: relative;
+  width: 100px;
+  height: 140px;
+  margin: 40px auto; 
+  background: #fff;
+  border: 5px solid #d35400;
+  border-radius: 50% 50% 10% 10%;
+  animation: pulsar 2s infinite;
+}
+
+.bolha {
+  width: 20px;
+  height: 20px;
+  background: #f39c12;
+  border-radius: 50%;
+  position: absolute;
+  bottom: 10px;
+  left: 40px;
+  animation: subirBolha 2s infinite ease-in-out;
+}
+
+.bolha.atraso {
+  left: 20px;
+  animation-delay: 0.5s;
+}
+
+.bolha.atraso-maior {
+  left: 60px;
+  animation-delay: 1s;
+}
+
+.botoes {
+  margin-top: 50px;
+  padding: 0 20px;
+  animation: aparecer 1.6s ease-in-out;
+}
+
+@keyframes aparecer {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes subir {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes subirBolha {
+  0% {
+    bottom: 10px;
+    opacity: 1;
+  }
+  100% {
+    bottom: 120px;
+    opacity: 0;
+  }
+}
+
+@keyframes brilhoAnimado {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 100px 0;
+  }
+}
+
+@keyframes pulsar {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
 }
