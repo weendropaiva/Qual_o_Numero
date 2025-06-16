@@ -1,29 +1,21 @@
-<ion-header>
-  <ion-toolbar color="danger">
-    <ion-title>Laboratório Maluco 🧪</ion-title>
-  </ion-toolbar>
-</ion-header>
+<ion-content class="lab-bg ion-padding">
+  <ion-title>Laboratório Maluco 🧪</ion-title>
 
-<ion-content class="ion-padding lab-bg">
   <h2>💡 Experimento N° {{ experimento }}</h2>
   <p>Ajude o cientista a calibrar sua máquina com o número certo!</p>
-  <ion-title>
-    Tempo Restante: {{tempoRestante}}
-  </ion-title>
+
+  <h3 class="timer"> Tempo Restante: {{tempoRestante}} </h3>
 
   <ion-item>
     <ion-label position="floating">Palpite maluco</ion-label>
     <ion-input type="number" [(ngModel)]="tentativa"></ion-input>
   </ion-item>
 
-  <ion-button expand="block" class="ion-margin-top" (click)="verificarTentativa()">
-    Testar Fórmula
-  </ion-button>
+  
+  <ion-button expand="block" (click)="verificarTentativa()">Testar Fórmula</ion-button>
 
   <p *ngIf="dica">{{ dica }}</p>
   <p>Erros restantes: {{ tentativaRestante }}</p>
 
-  
-
-    <ion-button (click)="mostrarNumeroCorreto()">Ver número correto (DEBUG)</ion-button>
+  <ion-button (click)="mostrarNumeroCorreto()">Ver número correto (DEBUG)</ion-button>
 </ion-content>
