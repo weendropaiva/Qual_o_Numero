@@ -1,5 +1,7 @@
 .pagina-inicial {
-  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  --background: url('https://static.vecteezy.com/ti/vetor-gratis/p1/6718989-ponto-de-interrogacao-padrao-fundo-sem-costura-vetor.jpg') no-repeat center center / cover;
+  background-color: rgba(0, 0, 0, 0.6);
+  background-blend-mode: multiply;
   background-size: 200% 200%;
   animation: fundoAnimado 15s ease infinite;
   display: flex;
@@ -7,7 +9,7 @@
   align-items: center;
   color: #ffffff;
   padding: 20px;
-  height: 100%;
+  height: 100vh;
   text-align: center;
   font-family: 'Segoe UI', sans-serif;
 }
@@ -19,13 +21,17 @@
 }
 
 .conteudo-central {
-  background: rgba(255, 255, 255, 0.05);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0, 0, 0, 0.6);
   border-radius: 30px;
-  padding: 339px 25px;
+  padding: 80px 25px;
   max-width: 420px;
   width: 100%;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
-  backdrop-filter: blur(6px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
   border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
@@ -44,18 +50,20 @@
   text-align: center;
   font-weight: bold;
   letter-spacing: 1px;
-  text-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
+  text-shadow: 0 0 10px rgba(0, 0, 0, 0.6);
 }
 
 .titulo {
   font-size: 1.7rem;
   margin-bottom: 15px;
+  text-shadow: 0 0 6px rgba(0, 0, 0, 0.6);
 }
 
 .descricao {
   font-size: 1rem;
   margin-bottom: 25px;
-  opacity: 0.9;
+  opacity: 0.95;
+  text-shadow: 0 0 5px rgba(0, 0, 0, 0.4);
 }
 
 .botao-jogar {
