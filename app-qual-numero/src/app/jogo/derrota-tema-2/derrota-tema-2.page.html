@@ -1,13 +1,13 @@
 <ion-header>
   <ion-toolbar color="danger">
-    <ion-title class="titulo-derrota-lab">Experimento Fracassado! </ion-title>
+    <ion-title class="titulo-derrota-lab">Experimento Fracassado!</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="ion-padding fundo-derrota-laboratorio">
+<ion-content class="fundo-derrota-laboratorio">
   <div class="explosao-quimica"></div>
 
-  <h2 class="mensagem-derrota">Oops! A fórmula instável explodiu! </h2>
+  <h2 class="mensagem-derrota">Oops! A fórmula instável explodiu!</h2>
   <p class="descricao">O laboratório não resistiu ao caos químico, mas sempre há chance de tentar de novo.</p>
 
   <div class="frasco-quebrado">
@@ -16,7 +16,7 @@
   </div>
 
   <div class="botoes">
-    <ion-button expand="block" color="warning" (click)="jogarNovamente()">TENTAR NOVAMENTE</ion-button>
-    <ion-button expand="block" color="dark" (click)="desistir()">ABANDONAR EXPERIMENTO</ion-button>
+    <ion-button expand="block" class="btn-reiniciar" (click)="jogarNovamente()">TENTAR NOVAMENTE</ion-button>
+    <ion-button expand="block" class="btn-abandonar" (click)="desistir()">ABANDONAR EXPERIMENTO</ion-button>
   </div>
 </ion-content>
