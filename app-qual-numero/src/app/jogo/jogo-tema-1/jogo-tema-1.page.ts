@@ -120,7 +120,5 @@ export class JogoTema1Page implements OnInit {
     this.Cronometro();
   }
 
-  mostrarNumeroCorreto(){
-    console.log('numero:', this.numeroCorreto)
-  }
+  
 }
