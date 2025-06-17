@@ -37,8 +37,9 @@ import { Router, RouterLink } from '@angular/router';
 export class JogoTema1Page implements OnInit {
   private router = inject(Router);
   private playerService = inject(PlayerService);
+ 
 
-  nomeJogador = this.playerService.getNome();
+  nomeJogador: string = '';
   numeroCorreto!: number; 
   tentativa = '';
   dica = '';
@@ -57,6 +58,9 @@ export class JogoTema1Page implements OnInit {
 
   ngOnInit() {
     this.novoJogo();
+    this.nomeJogador = this.playerService.getNome();
+    
+    
   }
 
   

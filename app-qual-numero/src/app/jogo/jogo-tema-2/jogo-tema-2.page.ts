@@ -36,7 +36,7 @@ export class JogoTema2Page implements OnInit {
   private router = inject(Router);
   private playerService = inject(PlayerService);
 
-  nomeJogador = this.playerService.getNome();
+  nomeJogador: string = '';
   numeroCorreto!: number;
   tentativa = '';
   dica = '';
@@ -54,6 +54,7 @@ export class JogoTema2Page implements OnInit {
   constructor() {}
   ngOnInit() {
     this.novoJogo();
+    this.nomeJogador = this.playerService.getNome();
   }
 
   verificarTentativa() {
