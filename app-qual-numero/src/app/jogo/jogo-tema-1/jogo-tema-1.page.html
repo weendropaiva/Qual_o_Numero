@@ -1,31 +1,33 @@
 <ion-header>
-  <ion-toolbar color="primary">
+  <ion-toolbar >
     <ion-title>Viagem no Tempo ⏳</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content class="ion-padding tempo-bg">
-  <h2>⚙ Portal do Tempo Ativado</h2>
-  <ion-title>
-    Tempo Restante: {{tempoRestante}}
-  </ion-title>
-  <p>Tente encontrar o número perdido nas eras históricas!</p>
 
-  <ion-item>
-    <ion-label position="floating" >Seu palpite</ion-label>
-    <ion-input type="number" [(ngModel)]="tentativa"></ion-input>
-  </ion-item>
+  <div class="jogo-container">
 
-  <ion-button expand="block" class="ion-margin-top" (click)="verificarTentativa()">Enviar</ion-button>
+    <h2>⚙ Portal do Tempo Ativado</h2>
 
-  <p *ngIf="dica">{{ dica }}</p>
-  <p>Tentativas restantes: {{   tentativaRestante}}</p>
+    <ion-title>
+      Tempo Restante: {{ tempoRestante }}
+    </ion-title>
 
-  
+    <p>Tente encontrar o número perdido nas eras históricas!</p>
 
-  <ion-button (click)="mostrarNumeroCorreto()">Ver número correto (DEBUG)</ion-button>
+    <ion-item>
+      <ion-label position="floating">Seu palpite</ion-label>
+      <ion-input type="number" [(ngModel)]="tentativa"></ion-input>
+    </ion-item>
 
+    <ion-button expand="block" (click)="verificarTentativa()">Enviar</ion-button>
 
+    <p *ngIf="dica">{{ dica }}</p>
+    <p>Tentativas restantes: {{ tentativaRestante }}</p>
 
-   
+    <ion-button expand="block" color="medium" (click)="mostrarNumeroCorreto()">Ver número correto (DEBUG)</ion-button>
+
+  </div>
+
 </ion-content>

@@ -1,26 +1,108 @@
 .tempo-bg {
-  background: linear-gradient(to right, #f0f8ff, #d2e0f0);
-  color: #0d3b66;
-  text-align: center;
+  --background: url('https://img.freepik.com/free-vector/clock-time-machine-concept-illustration_114360-21949.jpg?semt=ais_hybrid&w=740') no-repeat center center / cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: #fbeedc;
   font-family: 'Georgia', serif;
+  text-align: center;
+  padding: 2rem 1rem;
+  box-sizing: border-box;
+  color: #3d2b12;
+  animation: fadeIn 1.5s ease-in-out;
+  background-blend-mode: overlay;
 }
 
+body, html {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+.jogo-container {
+  background: rgba(255, 248, 240, 0.92);
+  border-radius: 24px;
+  padding: 2.5rem 2rem;
+  max-width: 380px;
+  width: 100%;
+  box-shadow: 0 0 35px rgba(70, 35, 0, 0.45);
+  border: 2px solid #d6b68c;
+  backdrop-filter: blur(4px);
+  animation: zoomIn 0.8s ease;
+  position: relative;
+}
+
+
 ion-title {
-  font-size: 1.5rem;
+  font-size: 1.2rem;
   font-weight: bold;
+  color: #6e471a;
+  margin-bottom: 1rem;
+  text-shadow: 1px 1px 2px #e6d0b4;
 }
 
 ion-button {
-  --background: #0077cc;
-  --background-hover: #005fa3;
-  --border-radius: 12px;
-  transition: all 0.3s ease;
+  --background: #d9a667;
+  --background-hover: #a87738;
+  --border-radius: 14px;
+  font-weight: bold;
+  color: white;
+  box-shadow: 3px 3px 12px rgba(90, 45, 0, 0.4);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  margin-top: 1.2rem;
+  letter-spacing: 0.5px;
 }
 
 ion-button:hover {
-  transform: scale(1.05);
+  transform: scale(1.07);
+  box-shadow: 4px 4px 15px rgba(120, 60, 10, 0.5);
 }
 
-h2, p {
-  margin: 1rem 0;
+h2 {
+  font-size: 1.5rem;
+  color: #4a2f12;
+  margin-bottom: 0.6rem;
+  text-shadow: 0.5px 0.5px #e4d1b5;
 }
+
+p {
+  font-size: 1rem;
+  margin: 0.5rem 0;
+  color: #d9a667;
+}
+
+ion-item {
+  --background: #e9d9b8;
+  border-radius: 10px;
+  margin-top: 1.2rem;
+  box-shadow: 2px 2px 6px rgba(80, 50, 20, 0.3);
+  border: 1px solid #e0c9a6;
+}
+
+ion-label {
+  color: #5e3d1b;
+  font-size: 1rem;
+}
+
+ion-input {
+  color: #2c1e0f;
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes zoomIn {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
