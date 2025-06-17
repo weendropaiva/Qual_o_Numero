@@ -12,7 +12,7 @@ import {
   IonLabel
 } from '@ionic/angular/standalone';
 import { PlayerService } from 'src/app/services/player/player.service';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-jogo-tema-2',
@@ -29,7 +29,8 @@ import { Router } from '@angular/router';
     IonItem,
     IonInput,
     IonButton,
-    IonLabel 
+    IonLabel,
+    RouterLink 
   ]
 })
 export class JogoTema2Page implements OnInit {
