@@ -41,8 +41,8 @@ export class JogoTema2Page implements OnInit {
   numeroCorreto!: number;
   tentativa = '';
   dica = '';
-  tentativaRestante = 7;
-  tempoRestante = 35;
+  tentativaRestante = 0;
+  tempoRestante = 0;
   intervalo: any;
   experimento = 1; 
 
@@ -100,9 +100,9 @@ export class JogoTema2Page implements OnInit {
   }
 
   novoJogo() {
-    this.numeroCorreto = Math.floor(Math.random() * 50) + 1;
-    this.tentativaRestante = 7;
-    this.tempoRestante = 50;
+    this.numeroCorreto = Math.floor(Math.random() * 100) + 1;
+    this.tentativaRestante = 5;
+    this.tempoRestante = 35;
     this.dica = '';
     this.tentativa = '';
 
