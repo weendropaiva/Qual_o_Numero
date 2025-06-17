@@ -115,7 +115,5 @@ export class JogoTema2Page implements OnInit {
     
   }
 
-  mostrarNumeroCorreto(){
-    console.log('numero:', this.numeroCorreto)
-  }
+  
 }
