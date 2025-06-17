@@ -9,11 +9,10 @@ import {
   IonHeader,
   IonTitle,
   IonToolbar,
-  IonItem,
+ 
   IonButton,
   IonSelect,
-  IonGrid,
-  IonRow,
+  
   IonCol,
   IonCard,
   IonCardHeader,
@@ -22,8 +21,7 @@ import {
   IonRouterLink
 } from '@ionic/angular/standalone';
 
-import { TemaService } from 'src/app/services/tema/tema.service';
-import { IonicModule } from '@ionic/angular';
+
 import { PlayerService } from 'src/app/services/player/player.service';
 
 @Component({

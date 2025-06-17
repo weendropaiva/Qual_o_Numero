@@ -27,7 +27,7 @@ export class DerrotaTema1Page implements OnInit {
   }
 
   desistir() {
-    this.router.navigateByUrl('/tema');
+    this.router.navigateByUrl('/home');
   }
 }
 

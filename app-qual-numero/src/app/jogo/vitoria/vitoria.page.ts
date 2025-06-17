@@ -25,7 +25,7 @@ export class VitoriaPage implements OnInit {
   }
 
   desistir() {
-    this.router.navigateByUrl('/tema');
+    this.router.navigateByUrl('/home');
   }
 }
 
