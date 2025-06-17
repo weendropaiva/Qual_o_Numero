@@ -5,7 +5,7 @@
 </ion-header>
 
 <ion-content class="ion-padding tempo-bg">
-
+  
   <div class="jogo-container">
 
     <h2>⚙ Portal do Tempo Ativado</h2>
@@ -21,12 +21,15 @@
       <ion-label position="floating">Seu palpite</ion-label>
       <ion-input type="number" [(ngModel)]="tentativa"></ion-input>
     </ion-item>
-
-    <ion-button expand="block" (click)="verificarTentativa()">Enviar</ion-button>
-
+    
     <p *ngIf="dica">{{ dica }}</p>
     <p>Tentativas restantes: {{ tentativaRestante }}</p>
 
+
+    <ion-button expand="block" (click)="verificarTentativa()">Enviar</ion-button>
+    <ion-button expand="block" routerLink="/tema">Trocar de Tema</ion-button>
+
+    
     
 
   </div>

@@ -29,7 +29,8 @@ import { Router, RouterLink } from '@angular/router';
     IonItem,
     IonInput,
     IonLabel,
-    IonButton
+    IonButton,
+    RouterLink
     
     
   ]
