@@ -1,0 +1,61 @@
+ion-content {
+  --background: linear-gradient(135deg, #1e3c72, #2a5298);
+  font-family: 'Segoe UI', sans-serif;
+  position: relative;
+  padding: 20px;
+}
+
+.conteudo-central {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+ion-header {
+  --background: transparent;
+  color: #fff;
+  text-align: center;
+}
+
+ion-title {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #ffffff;
+  text-shadow: 0 0 8px rgba(0, 0, 0, 0.3);
+}
+
+ion-item {
+  --background: rgba(255, 255, 255, 0.1);
+  --border-color: transparent;
+  border-radius: 12px;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+ion-label {
+  color: #ffffff;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+ion-input {
+  color: #ffffff;
+  font-size: 1.1rem;
+}
+
+ion-button {
+  --background: #ff6f61;
+  --background-hover: #e95549;
+  --color: white;
+  font-weight: bold;
+  font-size: 1rem;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(255, 111, 97, 0.5);
+  transition: 0.3s ease;
+}
