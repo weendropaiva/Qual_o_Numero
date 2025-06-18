@@ -45,12 +45,17 @@ export class JogoTema2Page implements OnInit {
   tempoRestante = 0;
   intervalo: any;
   experimento = 1; 
+  estaJogando:  boolean = false;
 
 
 
    ionViewWillEnter() {
      this.novoJogo()
    }
+
+   ionViewWillLeave() {
+    this.estaJogando = false;
+  }
 
   constructor() {}
   ngOnInit() {
@@ -93,7 +98,10 @@ export class JogoTema2Page implements OnInit {
         this.dica = 'Seu tempo acabou!';
 
         setTimeout(() => {
-          this.router.navigateByUrl(`derrota-tema-2/${this.numeroCorreto}`);
+          if (this.estaJogando) {
+            this.router.navigateByUrl(`derrota-tema-2/${this.numeroCorreto}`);
+          }
+          
         }, 2000);
       }
     }, 1000);
@@ -105,6 +113,7 @@ export class JogoTema2Page implements OnInit {
     this.tempoRestante = 35;
     this.dica = '';
     this.tentativa = '';
+    this.estaJogando = true;
 
     console.log('Número correto é:', this.numeroCorreto); 
 
