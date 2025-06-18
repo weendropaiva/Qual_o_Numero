@@ -47,12 +47,17 @@ export class JogoTema1Page implements OnInit {
   tentativaRestante = 0;
   tempoRestante = 0;
   intervalo: any;
+  estaJogando: boolean = true;
 
   constructor() {}
 
   ionViewWillEnter() {
     console.log('teste')
     this.novoJogo()
+  }
+
+  ionViewWillLeave() {
+    this.estaJogando = false;
   }
 
 
@@ -100,7 +105,10 @@ export class JogoTema1Page implements OnInit {
         this.dica = 'Seu tempo acabou!';
 
         setTimeout(() => {
-          this.router.navigateByUrl(`derrota-tema-1/${this.numeroCorreto}`);
+          if (this.estaJogando) {
+            this.router.navigateByUrl(`derrota-tema-1/${this.numeroCorreto}`);
+          }
+          
         }, 2000);
       }
     }, 1000);
@@ -109,9 +117,10 @@ export class JogoTema1Page implements OnInit {
   novoJogo() {
     this.numeroCorreto = Math.floor(Math.random() * 50) + 1;
     this.tentativaRestante = 7;
-    this.tempoRestante = 1000;
+    this.tempoRestante = 15;
     this.dica = '';
     this.tentativa = '';
+    this.estaJogando = true;
 
     if (this.intervalo) {
       clearInterval(this.intervalo);
